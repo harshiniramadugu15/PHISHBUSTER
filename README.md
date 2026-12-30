@@ -147,3 +147,4 @@ The app runs on `http://localhost:5173`.
 PhishBuster is an AI-assisted educational and awareness tool. Its risk assessments are advisory and not a guarantee of safety. When in doubt, verify directly through official apps, websites, or phone numbers.
 # PHISHBUSTER
 # PHISHBUSTER
+# PHISHBUSTER
