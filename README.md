@@ -132,7 +132,7 @@ The app runs on `http://localhost:5173`.
 - **Root Directory:** `server`
 - **Build Command:** `npm install`
 - **Start Command:** `npm start`
-- **Environment Variables:** `PORT`, `NODE_ENV=production`, `CLIENT_URL` (your Vercel URL), `GEMINI_API_KEY`, `GEMINI_MODEL=gemini-2.5-flash`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`
+- **Environment Variables:** `PORT`, `NODE_ENV=production`, `CLIENT_URL` (your Vercel URL), `GEMINI_API_KEY`, `GEMINI_MODEL=gemini-3.5-flash-lite`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`
 
 ### Frontend → Vercel
 - **Root Directory:** `client`

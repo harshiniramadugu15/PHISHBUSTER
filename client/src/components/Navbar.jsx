@@ -19,7 +19,7 @@ const NAV_ITEMS = [
   { to: '/detect/message', label: 'Messages', icon: MessageSquareWarning },
   { to: '/detect/email', label: 'Emails', icon: MailWarning },
   { to: '/detect/url', label: 'Links', icon: Link2 },
-  { to: '/advisor', label: 'Advisor', icon: LifeBuoy },
+  { to: '/advisor', label: 'Adviser', icon: LifeBuoy },
 ];
 
 export default function Navbar() {
@@ -38,32 +38,37 @@ export default function Navbar() {
   }
 
   const linkClass = ({ isActive }) =>
-    `inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
+    `group relative inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-medium transition-all duration-200 ${
       isActive
-        ? 'bg-cyan-500/15 text-cyan-300 ring-1 ring-inset ring-cyan-500/30'
-        : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+        ? 'bg-[#F59E0B]/15 text-[#FFC857] ring-1 ring-inset ring-[#F59E0B]/45 shadow-[0_0_22px_-10px_rgba(245,158,11,0.7)]'
+        : 'text-[#A1A1AA] hover:bg-[#22272D]/80 hover:text-[#FFFFFF]'
     }`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#070b14]/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#D9DEE5]/10 bg-[#111315]/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
           onClick={() => setMobileOpen(false)}
-          className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-white"
+          className="group flex items-center gap-2.5"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 ring-1 ring-cyan-400/40">
-            <ShieldCheck className="h-5 w-5 text-cyan-300" />
+          <span className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#F59E0B]/45 bg-gradient-to-br from-[#F59E0B]/20 via-[#22272D] to-[#111315] shadow-[0_0_22px_-8px_rgba(245,158,11,0.65)] transition group-hover:scale-105">
+            <ShieldCheck className="h-5 w-5 text-[#FFC857]" />
           </span>
-          <span>
-            Phish<span className="text-cyan-400">Buster</span>
-          </span>
+          <div className="leading-none">
+            <span className="font-cyber text-base font-bold tracking-wider text-[#FFFFFF]">
+              PHISH<span className="text-[#F59E0B]">BUSTER</span>
+            </span>
+            <span className="mt-0.5 hidden text-[9px] font-medium uppercase tracking-[0.22em] text-[#D9DEE5]/70 sm:block">
+              Titanium Security
+            </span>
+          </div>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
           {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
             <NavLink key={to} to={to} className={linkClass}>
-              <Icon className="h-4 w-4" />
+              <Icon className="h-4 w-4 transition group-hover:text-[#FFC857]" />
               {label}
             </NavLink>
           ))}
@@ -78,13 +83,16 @@ export default function Navbar() {
         <div className="hidden items-center gap-3 lg:flex">
           {isAuthenticated ? (
             <>
-              <span className="max-w-[160px] truncate text-xs text-slate-400" title={user?.email}>
+              <span
+                className="max-w-[160px] truncate text-xs text-[#D9DEE5]/80"
+                title={user?.email}
+              >
                 {user?.user_metadata?.full_name || user?.email}
               </span>
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-slate-500 hover:bg-slate-800"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#D9DEE5]/20 bg-[#22272D]/80 px-3 py-1.5 text-xs font-medium text-[#D9DEE5] transition hover:border-[#F59E0B]/50 hover:text-[#FFFFFF]"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 Sign out
@@ -92,7 +100,7 @@ export default function Navbar() {
             </>
           ) : (
             <Link to="/auth" className="pb-btn-primary !px-4 !py-2 !text-xs">
-              Sign in / Save History
+              Sign in
             </Link>
           )}
         </div>
@@ -100,16 +108,17 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setMobileOpen((open) => !open)}
-          aria-label="Toggle menu"
-          className="inline-flex items-center justify-center rounded-lg border border-slate-700 p-2 text-slate-300 hover:bg-slate-800 lg:hidden"
+          aria-label="Toggle navigation menu"
+          aria-expanded={mobileOpen}
+          className="inline-flex items-center justify-center rounded-xl border border-[#D9DEE5]/20 bg-[#22272D]/70 p-2 text-[#D9DEE5] transition hover:border-[#F59E0B]/50 hover:text-[#FFFFFF] lg:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-slate-800 bg-[#070b14] px-4 py-4 lg:hidden">
-          <nav className="flex flex-col gap-1">
+        <div className="border-t border-[#D9DEE5]/10 bg-[#1B1F23]/95 px-4 py-4 backdrop-blur-xl lg:hidden">
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-1.5">
             {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
               <NavLink
                 key={to}
@@ -133,14 +142,14 @@ export default function Navbar() {
             )}
           </nav>
 
-          <div className="mt-4 border-t border-slate-800 pt-4">
+          <div className="mt-4 border-t border-[#D9DEE5]/10 pt-4">
             {isAuthenticated ? (
               <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-xs text-slate-400">{user?.email}</span>
+                <span className="truncate text-xs text-[#A1A1AA]">{user?.email}</span>
                 <button
                   type="button"
                   onClick={handleSignOut}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#D9DEE5]/20 px-3 py-1.5 text-xs font-medium text-[#FFFFFF]"
                 >
                   <LogOut className="h-3.5 w-3.5" />
                   Sign out
@@ -152,7 +161,7 @@ export default function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="pb-btn-primary w-full"
               >
-                Sign in / Save History
+                Sign in
               </Link>
             )}
           </div>

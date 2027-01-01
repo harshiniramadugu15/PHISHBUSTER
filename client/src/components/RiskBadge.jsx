@@ -1,29 +1,37 @@
-import { ShieldAlert, AlertTriangle, ShieldCheck, HelpCircle } from 'lucide-react';
+import { ShieldAlert, AlertTriangle, ShieldCheck, Info } from 'lucide-react';
 
 const RISK_STYLES = {
   HIGH: {
     label: 'High Risk',
-    className: 'border-rose-500/40 bg-rose-500/15 text-rose-300',
+    className:
+      'border-[#EF4444]/45 bg-[#EF4444]/15 text-[#FCA5A5] shadow-[0_0_18px_-8px_rgba(239,68,68,0.65)]',
     icon: ShieldAlert,
-    barColor: 'bg-rose-500',
+    barColor: 'bg-gradient-to-r from-[#EF4444] to-[#F87171]',
+    accentBorder: 'border-[#EF4444]/40',
   },
   MEDIUM: {
-    label: 'Medium Risk',
-    className: 'border-amber-500/40 bg-amber-500/15 text-amber-300',
+    label: 'Suspicious',
+    className:
+      'border-[#F59E0B]/50 bg-[#F59E0B]/15 text-[#FFC857] shadow-[0_0_18px_-8px_rgba(245,158,11,0.6)]',
     icon: AlertTriangle,
-    barColor: 'bg-amber-500',
+    barColor: 'bg-gradient-to-r from-[#F59E0B] to-[#FFC857]',
+    accentBorder: 'border-[#F59E0B]/40',
   },
   LOW: {
-    label: 'Low Risk',
-    className: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300',
+    label: 'Safe',
+    className:
+      'border-[#22C55E]/45 bg-[#22C55E]/15 text-[#86EFAC] shadow-[0_0_18px_-8px_rgba(34,197,94,0.6)]',
     icon: ShieldCheck,
-    barColor: 'bg-emerald-500',
+    barColor: 'bg-gradient-to-r from-[#16A34A] to-[#22C55E]',
+    accentBorder: 'border-[#22C55E]/40',
   },
   INCONCLUSIVE: {
-    label: 'Inconclusive',
-    className: 'border-sky-500/40 bg-sky-500/15 text-sky-300',
-    icon: HelpCircle,
-    barColor: 'bg-sky-400',
+    label: 'Info / Unclear',
+    className:
+      'border-[#A855F7]/45 bg-[#A855F7]/15 text-[#D8B4FE] shadow-[0_0_18px_-8px_rgba(168,85,247,0.6)]',
+    icon: Info,
+    barColor: 'bg-gradient-to-r from-[#A855F7] to-[#C084FC]',
+    accentBorder: 'border-[#A855F7]/40',
   },
 };
 
@@ -37,14 +45,14 @@ export default function RiskBadge({ level, size = 'md' }) {
 
   const sizeClass =
     size === 'sm'
-      ? 'px-2.5 py-0.5 text-[11px] gap-1'
+      ? 'px-2.5 py-0.5 text-[10px] gap-1'
       : size === 'lg'
-        ? 'px-4 py-1.5 text-sm gap-2'
-        : 'px-3 py-1 text-xs gap-1.5';
+        ? 'px-4 py-1.5 text-xs gap-2'
+        : 'px-3 py-1 text-[11px] gap-1.5';
 
   return (
     <span
-      className={`inline-flex items-center rounded-full border font-semibold tracking-wide uppercase ${meta.className} ${sizeClass}`}
+      className={`inline-flex items-center rounded-full border font-semibold uppercase tracking-wider ${meta.className} ${sizeClass}`}
     >
       <Icon className={size === 'sm' ? 'h-3 w-3' : 'h-3.5 w-3.5'} />
       {meta.label}

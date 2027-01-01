@@ -10,161 +10,225 @@ import {
   EyeOff,
   Sparkles,
   CheckCircle2,
+  Radar,
 } from 'lucide-react';
+import HeroShield3D from '../components/HeroShield3D.jsx';
 
 const MODULES = [
   {
     to: '/detect/message',
-    title: 'Message Scam Detector',
+    title: 'SMS & Chat Detection',
     description:
-      'Check suspicious SMS, WhatsApp, or DM texts for OTP traps, fake job offers, and urgent pressure tactics.',
+      'Analyze suspicious SMS, WhatsApp, Telegram, or DMs for OTP traps, fake jobs, and urgency lures.',
     icon: MessageSquareWarning,
-    accent: 'text-cyan-300 bg-cyan-500/15 border-cyan-500/30',
+    iconStyle: 'text-[#FFC857] bg-[#F59E0B]/15 border-[#F59E0B]/40',
   },
   {
     to: '/detect/email',
-    title: 'Email Phishing Detector',
+    title: 'Email Inspection',
     description:
-      'Spot spoofed sender addresses, fake invoices, password reset scams, and disguised social engineering.',
+      'Inspect sender addresses, subject lines, and email bodies to expose spoofed domains and phishing.',
     icon: MailWarning,
-    accent: 'text-emerald-300 bg-emerald-500/15 border-emerald-500/30',
+    iconStyle: 'text-[#22C55E] bg-[#22C55E]/15 border-[#22C55E]/40',
   },
   {
     to: '/detect/url',
-    title: 'Suspicious Link Analyzer',
+    title: 'Link Safety Checker',
     description:
-      'Inspect URLs statically for lookalike domains, IP hosts, risky TLDs, and redirects — without ever opening them.',
+      'Static heuristic inspection for lookalike domains, IP hosts, and risky TLDs — never visiting the URL.',
     icon: Link2,
-    accent: 'text-amber-300 bg-amber-500/15 border-amber-500/30',
+    iconStyle: 'text-[#D9DEE5] bg-[#D9DEE5]/10 border-[#D9DEE5]/30',
   },
   {
     to: '/advisor',
-    title: 'Safety Advisor',
+    title: 'Scam Response Adviser',
     description:
-      'Already clicked a link or shared info? Get a calm, ordered checklist of what to do right now.',
+      'Already clicked or replied? Follow a calm, guided security checklist based on your situation.',
     icon: LifeBuoy,
-    accent: 'text-rose-300 bg-rose-500/15 border-rose-500/30',
+    iconStyle: 'text-[#C084FC] bg-[#A855F7]/15 border-[#A855F7]/40',
   },
 ];
 
-const TRUST_POINTS = [
+const TRUST_INDICATORS = [
+  { icon: EyeOff, label: 'Static-Only URL Safety' },
+  { icon: Lock, label: 'Supabase RLS Privacy' },
+  { icon: Sparkles, label: 'AI-Powered Threat Defense' },
+];
+
+const CAPABILITIES = [
   {
     icon: EyeOff,
     title: 'Zero Live Link Fetching',
-    text: 'Submitted URLs are inspected purely as text strings — our server never visits or triggers them.',
+    text: 'Submitted URLs are inspected strictly as static text. PhishBuster never opens, pings, or triggers suspicious sites.',
+    accent: 'text-[#FFC857]',
   },
   {
     icon: Lock,
-    title: 'Private RLS History',
-    text: 'Signed-in scan logs are isolated per user via PostgreSQL Row Level Security in Supabase.',
+    title: 'Database-Enforced Privacy',
+    text: 'Signed-in scan history is isolated per account with PostgreSQL Row Level Security so only you can view or delete it.',
+    accent: 'text-[#22C55E]',
   },
   {
-    icon: Sparkles,
-    title: 'Plain-English AI',
-    text: 'Powered by Google Gemini to turn confusing security jargon into clear, actionable advice.',
+    icon: Radar,
+    title: 'Explainable AI Intelligence',
+    text: 'Converts complex phishing indicators into plain-English red flags, risk scores, and practical recovery advice.',
+    accent: 'text-[#C084FC]',
   },
 ];
 
 export default function LandingPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
-      {/* Hero */}
-      <section className="mx-auto max-w-3xl text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-medium text-cyan-200">
-          <ShieldCheck className="h-4 w-4 text-cyan-300" />
-          AI Security, Privacy &amp; Trust Assistant
+    <div className="mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 lg:px-8 lg:pb-24 lg:pt-14">
+      {/* Cinematic Titanium Hero */}
+      <section className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="space-y-6 text-center lg:col-span-7 lg:text-left">
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-4 py-1.5 backdrop-blur-md lg:justify-start">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#FFC857]" />
+            <span className="font-cyber text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FFC857] sm:text-[11px]">
+              Titanium Security · AI Cyber Defense
+            </span>
+          </div>
+
+          <div className="space-y-3">
+            <p className="font-display text-sm font-semibold tracking-[0.16em] text-[#D9DEE5]">
+              Detect. Analyze. Protect.
+            </p>
+            <h1 className="font-cyber text-3xl font-extrabold leading-[1.1] tracking-wide sm:text-5xl lg:text-[3.4rem]">
+              <span className="metallic-text">YOUR DIGITAL WORLD.</span>{' '}
+              <span className="gold-text-gradient block sm:inline">YOUR SECURITY.</span>
+            </h1>
+          </div>
+
+          <p className="mx-auto max-w-2xl font-display text-base font-medium leading-relaxed text-[#D9DEE5] sm:text-lg lg:mx-0">
+            Intelligent phishing detection and digital threat analysis, designed to keep you one
+            step ahead of cybercriminals.
+          </p>
+
+          <p className="mx-auto max-w-2xl text-sm leading-relaxed text-[#A1A1AA] lg:mx-0">
+            Welcome to PhishBuster, an intelligent cybersecurity platform designed to identify
+            phishing attempts, analyze suspicious digital communications, and protect users from
+            online threats using AI-powered detection.
+          </p>
+
+          <div className="flex flex-col items-center justify-center gap-3.5 pt-2 sm:flex-row lg:justify-start">
+            <a
+              href="#security-tools"
+              className="pb-btn-primary w-full px-7 py-3.5 text-sm sm:w-auto"
+            >
+              Explore Security Tools
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <Link
+              to="/dashboard"
+              className="pb-btn-secondary w-full px-7 py-3.5 text-sm sm:w-auto"
+            >
+              View Dashboard
+            </Link>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2 lg:justify-start">
+            {TRUST_INDICATORS.map(({ icon: Icon, label }) => (
+              <span
+                key={label}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#D9DEE5]/15 bg-[#1B1F23]/75 px-3 py-1.5 text-[11px] font-medium text-[#D9DEE5]/90 backdrop-blur-md transition hover:border-[#F59E0B]/45 hover:text-[#FFFFFF]"
+              >
+                <Icon className="h-3.5 w-3.5 text-[#FFC857]" />
+                {label}
+              </span>
+            ))}
+          </div>
         </div>
 
-        <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-          Spot scams before they{' '}
-          <span className="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">
-            hook you.
-          </span>
-        </h1>
-
-        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-          Paste a suspicious SMS, WhatsApp message, email, or link. PhishBuster highlights the red
-          flags in plain English and tells you exactly what to do next.
-        </p>
-
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Link to="/dashboard" className="pb-btn-primary w-full px-7 py-3 text-sm sm:w-auto">
-            Launch Scanner Dashboard
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-          <Link to="/detect/message" className="pb-btn-secondary w-full px-7 py-3 text-sm sm:w-auto">
-            Try Message Detector
-          </Link>
-        </div>
-
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-400">
-          <span className="inline-flex items-center gap-1.5">
-            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-            Works instantly as a guest
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-            Built for students, parents &amp; everyday users
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-            Never clicks risky links
-          </span>
+        {/* 3D Titanium & Gold Holographic Shield */}
+        <div className="relative lg:col-span-5">
+          <div className="relative mx-auto max-w-[440px]">
+            <HeroShield3D />
+            <div className="pointer-events-none mx-auto mt-2 flex w-fit items-center gap-2 rounded-full border border-[#F59E0B]/30 bg-[#1B1F23]/85 px-4 py-1.5 text-[11px] text-[#D9DEE5] backdrop-blur-md">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#FFC857]" />
+              Interactive 3D Defense Shield · Move cursor to rotate
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 4 Core Modules */}
-      <section className="mt-20">
-        <div className="mb-8 flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-end">
+      {/* 4 Core Tool Cards */}
+      <section id="security-tools" className="mt-20 scroll-mt-24 lg:mt-24">
+        <div className="mb-8 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight text-white">
-              Four tools. One calm safety hub.
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#F59E0B]">
+              // Defense Suite
+            </p>
+            <h2 className="metallic-text mt-1 font-display text-2xl font-bold tracking-tight sm:text-3xl">
+              Command-grade tools for everyday safety.
             </h2>
-            <p className="mt-1 text-sm text-slate-400">
-              Choose what you received — or ask the advisor what to do after a mistake.
+            <p className="mt-1.5 text-sm text-[#A1A1AA]">
+              Inspect suspicious messages, emails, and links — or follow guided recovery advice.
             </p>
           </div>
-          <Link to="/auth" className="text-xs font-medium text-cyan-300 hover:text-cyan-200">
-            Create an account to save scan history →
+          <Link
+            to="/auth"
+            className="text-xs font-semibold text-[#FFC857] transition hover:text-[#FFFFFF]"
+          >
+            Sign in to save private scan history →
           </Link>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {MODULES.map(({ to, title, description, icon: Icon, accent }) => (
+          {MODULES.map(({ to, title, description, icon: Icon, iconStyle }) => (
             <Link
               key={to}
               to={to}
-              className="pb-card group flex flex-col justify-between p-6 transition hover:-translate-y-0.5 hover:border-cyan-500/40 hover:shadow-glow"
+              className="pb-card-interactive group flex flex-col justify-between p-6"
             >
               <div>
                 <span
-                  className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border ${accent}`}
+                  className={`inline-flex h-12 w-12 items-center justify-center rounded-xl border transition group-hover:scale-105 ${iconStyle}`}
                 >
                   <Icon className="h-5 w-5" />
                 </span>
-                <h3 className="mt-4 text-base font-semibold text-white group-hover:text-cyan-200">
+                <h3 className="mt-4 font-display text-base font-semibold text-[#FFFFFF] transition group-hover:text-[#FFC857]">
                   {title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-slate-400">{description}</p>
+                <p className="mt-2 text-xs leading-relaxed text-[#A1A1AA]">{description}</p>
               </div>
-              <span className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-cyan-300">
-                Open tool
-                <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+              <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#F59E0B]">
+                Launch tool
+                <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" />
               </span>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* Security Guarantees */}
+      {/* Architecture Capabilities */}
       <section className="mt-16 grid gap-5 md:grid-cols-3">
-        {TRUST_POINTS.map(({ icon: Icon, title, text }) => (
-          <div key={title} className="rounded-2xl border border-slate-800/80 bg-slate-900/40 p-6">
-            <Icon className="h-5 w-5 text-cyan-400" />
-            <h3 className="mt-3 text-sm font-semibold text-white">{title}</h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{text}</p>
+        {CAPABILITIES.map(({ icon: Icon, title, text, accent }) => (
+          <div key={title} className="pb-card p-6">
+            <Icon className={`h-5 w-5 ${accent}`} />
+            <h3 className="mt-3.5 font-display text-sm font-semibold text-[#FFFFFF]">{title}</h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#A1A1AA]">{text}</p>
           </div>
         ))}
+      </section>
+
+      {/* CTA Banner */}
+      <section className="mt-14 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#F59E0B]/30 bg-gradient-to-r from-[#1B1F23]/90 via-[#22272D]/90 to-[#1B1F23]/90 p-6 backdrop-blur-xl sm:flex-row sm:items-center sm:p-8">
+        <div className="space-y-1.5">
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[#FFC857]">
+            <CheckCircle2 className="h-4 w-4 text-[#22C55E]" />
+            Instant Guest Access
+          </div>
+          <h3 className="font-display text-xl font-bold text-[#FFFFFF]">
+            Start scanning immediately — no sign-up required.
+          </h3>
+          <p className="text-xs text-[#A1A1AA]">
+            Sign in anytime to unlock live Threat Radar plotting, KPI metrics, and encrypted history.
+          </p>
+        </div>
+        <Link to="/detect/message" className="pb-btn-primary shrink-0 px-6 py-3">
+          Run First Scan
+          <ArrowRight className="h-4 w-4" />
+        </Link>
       </section>
     </div>
   );

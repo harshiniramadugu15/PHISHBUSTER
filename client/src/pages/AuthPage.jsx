@@ -92,36 +92,36 @@ export default function AuthPage() {
     <div className="mx-auto max-w-md px-4 py-14 sm:px-6">
       <div className="pb-card p-7 sm:p-8">
         <div className="text-center">
-          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 ring-1 ring-cyan-400/40">
-            <ShieldCheck className="h-6 w-6 text-cyan-300" />
+          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#F59E0B]/45 bg-gradient-to-br from-[#F59E0B]/20 via-[#22272D] to-[#111315] shadow-glow-amber">
+            <ShieldCheck className="h-6 w-6 text-[#FFC857]" />
           </span>
-          <h1 className="mt-4 text-2xl font-bold text-white">
-            {mode === 'signin' ? 'Sign in to PhishBuster' : 'Create your account'}
+          <h1 className="metallic-text mt-4 font-cyber text-xl font-bold tracking-wide">
+            {mode === 'signin' ? 'Sign in to PhishBuster' : 'Create Your Account'}
           </h1>
-          <p className="mt-1.5 text-xs text-slate-400">
+          <p className="mt-1.5 text-xs text-[#A1A1AA]">
             Save your scan history privately with Supabase Row Level Security.
           </p>
         </div>
 
         {redirectFrom && (
-          <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-3.5 text-xs text-cyan-100">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" />
+          <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#A855F7]/35 bg-[#A855F7]/10 p-3.5 text-xs text-[#E9D5FF]">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#C084FC]" />
             <span>Please sign in to access your protected page ({redirectTo}).</span>
           </div>
         )}
 
         {!isSupabaseConfigured && (
-          <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-amber-100">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+          <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3.5 text-xs text-[#FEF3C7]">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#FFC857]" />
             <span>
               Supabase isn’t configured yet. Add <code className="font-mono">VITE_SUPABASE_URL</code>{' '}
-              and <code className="font-mono">VITE_SUPABASE_ANON_KEY</code> to{' '}
+              and <code className="font-mono">VITE_SUPABASE_PUBLISHABLE_KEY</code> to{' '}
               <code className="font-mono">client/.env</code> to enable sign-in and history.
             </span>
           </div>
         )}
 
-        <div className="mt-6 grid grid-cols-2 gap-1 rounded-xl border border-slate-800 bg-slate-950/70 p-1">
+        <div className="mt-6 grid grid-cols-2 gap-1 rounded-xl border border-[#D9DEE5]/15 bg-[#111315]/85 p-1">
           <button
             type="button"
             onClick={() => {
@@ -131,8 +131,8 @@ export default function AuthPage() {
             }}
             className={`rounded-lg py-2 text-xs font-semibold transition ${
               mode === 'signin'
-                ? 'bg-cyan-500/20 text-cyan-200 ring-1 ring-cyan-500/30'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-[#F59E0B]/20 text-[#FFC857] ring-1 ring-[#F59E0B]/45'
+                : 'text-[#A1A1AA] hover:text-[#FFFFFF]'
             }`}
           >
             Sign In
@@ -146,8 +146,8 @@ export default function AuthPage() {
             }}
             className={`rounded-lg py-2 text-xs font-semibold transition ${
               mode === 'signup'
-                ? 'bg-cyan-500/20 text-cyan-200 ring-1 ring-cyan-500/30'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-[#F59E0B]/20 text-[#FFC857] ring-1 ring-[#F59E0B]/45'
+                : 'text-[#A1A1AA] hover:text-[#FFFFFF]'
             }`}
           >
             Sign Up
@@ -157,8 +157,11 @@ export default function AuthPage() {
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           {mode === 'signup' && (
             <div>
-              <label htmlFor="fullName" className="mb-1.5 block text-xs font-medium text-slate-300">
-                Full Name <span className="text-slate-500">(optional)</span>
+              <label
+                htmlFor="fullName"
+                className="mb-1.5 block text-xs font-medium text-[#D9DEE5]"
+              >
+                Full Name <span className="text-[#A1A1AA]">(optional)</span>
               </label>
               <input
                 id="fullName"
@@ -172,7 +175,7 @@ export default function AuthPage() {
           )}
 
           <div>
-            <label htmlFor="email" className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label htmlFor="email" className="mb-1.5 block text-xs font-medium text-[#D9DEE5]">
               Email Address
             </label>
             <input
@@ -189,7 +192,7 @@ export default function AuthPage() {
 
           <div>
             <div className="mb-1.5 flex items-center justify-between">
-              <label htmlFor="password" className="block text-xs font-medium text-slate-300">
+              <label htmlFor="password" className="block text-xs font-medium text-[#D9DEE5]">
                 Password
               </label>
               {mode === 'signin' && (
@@ -197,7 +200,7 @@ export default function AuthPage() {
                   type="button"
                   onClick={handlePasswordReset}
                   disabled={loading || !isSupabaseConfigured}
-                  className="text-[11px] font-medium text-cyan-300 hover:text-cyan-200 disabled:opacity-50"
+                  className="text-[11px] font-medium text-[#FFC857] hover:text-[#FFFFFF] disabled:opacity-50"
                 >
                   Forgot password?
                 </button>
@@ -216,20 +219,27 @@ export default function AuthPage() {
           </div>
 
           {error && (
-            <div className="flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-200">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+            <div
+              role="alert"
+              className="flex items-start gap-2 rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 p-3 text-xs text-[#FCA5A5]"
+            >
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#EF4444]" />
               <span>{error}</span>
             </div>
           )}
 
           {notice && (
-            <div className="flex items-start gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-200">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+            <div className="flex items-start gap-2 rounded-xl border border-[#22C55E]/35 bg-[#22C55E]/10 p-3 text-xs text-[#DCFCE7]">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#22C55E]" />
               <span>{notice}</span>
             </div>
           )}
 
-          <button type="submit" disabled={loading || !isSupabaseConfigured} className="pb-btn-primary w-full py-3">
+          <button
+            type="submit"
+            disabled={loading || !isSupabaseConfigured}
+            className="pb-btn-primary w-full py-3"
+          >
             {loading && <Loader2 className="h-4 w-4 animate-spin" />}
             {mode === 'signin' ? 'Sign In' : 'Create Account'}
           </button>

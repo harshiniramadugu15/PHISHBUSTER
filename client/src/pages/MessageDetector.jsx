@@ -4,14 +4,15 @@ import { MessageSquareWarning, Sparkles, AlertCircle, RotateCcw } from 'lucide-r
 import { api } from '../lib/api.js';
 import LoadingScanner from '../components/LoadingScanner.jsx';
 import AnalysisResultCard from '../components/AnalysisResultCard.jsx';
+import ScreenshotAttachment from '../components/ScreenshotAttachment.jsx';
 
-const formSchema = z.object({
+const textOnlySchema = z.object({
   channel: z.enum(['sms', 'whatsapp', 'telegram', 'social_dm', 'other']),
   sender: z.string().max(200),
   message: z
     .string()
     .trim()
-    .min(5, 'Please paste at least 5 characters of the message.')
+    .min(5, 'Please paste at least 5 characters of the message or attach a screenshot.')
     .max(5000, 'Message must be 5,000 characters or fewer.'),
 });
 
@@ -43,6 +44,9 @@ export default function MessageDetector() {
   const [channel, setChannel] = useState('sms');
   const [sender, setSender] = useState('');
   const [message, setMessage] = useState('');
+  const [screenshots, setScreenshots] = useState([]);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [statusLabel, setStatusLabel] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [response, setResponse] = useState(null);
@@ -58,6 +62,9 @@ export default function MessageDetector() {
   function handleReset() {
     setSender('');
     setMessage('');
+    setScreenshots([]);
+    setUploadProgress(0);
+    setStatusLabel('');
     setError('');
     setResponse(null);
   }
@@ -67,59 +74,79 @@ export default function MessageDetector() {
     setError('');
     setResponse(null);
 
-    const parsed = formSchema.safeParse({ channel, sender, message });
-    if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message || 'Invalid input.');
+    const hasScreenshots = screenshots.length > 0;
+    if (!hasScreenshots) {
+      const parsed = textOnlySchema.safeParse({ channel, sender, message });
+      if (!parsed.success) {
+        setError(parsed.error.issues[0]?.message || 'Invalid input.');
+        return;
+      }
+    } else if (message.trim().length > 5000) {
+      setError('Message must be 5,000 characters or fewer.');
       return;
     }
 
     setLoading(true);
+    setUploadProgress(hasScreenshots ? 8 : 0);
+    setStatusLabel(hasScreenshots ? 'Validating screenshot(s)…' : '');
     try {
-      const data = await api.analyzeMessage(parsed.data);
+      const data = await api.analyzeMessage(
+        { channel, sender: sender.trim(), message: message.trim() },
+        screenshots,
+        (pct, label) => {
+          setUploadProgress(pct);
+          setStatusLabel(label);
+        }
+      );
       setResponse(data);
     } catch (err) {
       setError(err.message || 'Could not analyze message.');
+      setUploadProgress(0);
+      setStatusLabel('');
     } finally {
       setLoading(false);
+      if (!hasScreenshots) {
+        setUploadProgress(0);
+        setStatusLabel('');
+      }
     }
   }
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-10 sm:px-6 lg:px-8">
-      <div className="space-y-2">
-        <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-300">
+      <div className="space-y-2.5">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-3.5 py-1 text-xs font-medium text-[#FFC857]">
           <MessageSquareWarning className="h-3.5 w-3.5" />
-          Message Scam Detector
+          SMS &amp; Chat Message Detector
         </div>
-        <h1 className="text-3xl font-bold tracking-tight text-white">
-          Check a suspicious SMS or chat message
+        <h1 className="metallic-text font-cyber text-2xl font-bold tracking-wide sm:text-3xl">
+          Check Suspicious Messages
         </h1>
-        <p className="text-sm text-slate-400">
-          Paste any text from SMS, WhatsApp, Telegram, or Instagram DMs. PhishBuster flags urgent
-          threats, fake offers, and impersonation cues in plain English.
+        <p className="text-sm text-[#A1A1AA]">
+          Paste any text from SMS, WhatsApp, Telegram, or social media DMs — and optionally attach
+          screenshots for OCR + visual cross-checking.
         </p>
       </div>
 
-      {/* Quick Demo Presets */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-medium text-slate-500">Try an example:</span>
+        <span className="text-xs font-medium text-[#A1A1AA]">Try an example:</span>
         {SAMPLES.map((sample) => (
           <button
             key={sample.label}
             type="button"
             onClick={() => loadSample(sample)}
-            className="rounded-lg border border-slate-700/80 bg-slate-900/80 px-3 py-1.5 text-xs text-slate-300 transition hover:border-cyan-500/50 hover:text-cyan-200"
+            className="rounded-xl border border-[#D9DEE5]/15 bg-[#1B1F23]/80 px-3 py-1.5 text-xs text-[#D9DEE5] transition hover:border-[#F59E0B]/55 hover:bg-[#22272D] hover:text-[#FFC857]"
           >
             {sample.label}
           </button>
         ))}
       </div>
 
-      <form onSubmit={handleSubmit} className="pb-card space-y-5 p-6">
+      <form onSubmit={handleSubmit} className="pb-card space-y-5 p-6 sm:p-7">
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="channel" className="mb-1.5 block text-xs font-medium text-slate-300">
-              Platform / Channel
+            <label htmlFor="channel" className="mb-1.5 block text-xs font-medium text-[#D9DEE5]">
+              Message Type / Channel
             </label>
             <select
               id="channel"
@@ -135,8 +162,8 @@ export default function MessageDetector() {
             </select>
           </div>
           <div>
-            <label htmlFor="sender" className="mb-1.5 block text-xs font-medium text-slate-300">
-              Sender Name or Number <span className="text-slate-500">(optional)</span>
+            <label htmlFor="sender" className="mb-1.5 block text-xs font-medium text-[#D9DEE5]">
+              Sender Name or Number <span className="text-[#A1A1AA]">(optional)</span>
             </label>
             <input
               id="sender"
@@ -150,25 +177,45 @@ export default function MessageDetector() {
         </div>
 
         <div>
-          <label htmlFor="message" className="mb-1.5 block text-xs font-medium text-slate-300">
-            Suspicious Message Content
+          <label htmlFor="message" className="mb-1.5 block text-xs font-medium text-[#D9DEE5]">
+            Suspicious Message Content{' '}
+            {screenshots.length > 0 && (
+              <span className="text-[#A1A1AA]">(optional when screenshot attached)</span>
+            )}
           </label>
           <textarea
             id="message"
             rows={5}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Paste the exact message you received here…"
+            placeholder="Paste the exact message here, or attach a screenshot below…"
             className="pb-input resize-y"
           />
-          <div className="mt-1 text-right font-mono text-[11px] text-slate-500">
+          <div className="mt-1.5 text-right font-mono text-[11px] text-[#A1A1AA]">
             {message.length} / 5000
           </div>
         </div>
 
+        <ScreenshotAttachment
+          files={screenshots}
+          onChange={(next) => {
+            setScreenshots(next);
+            setUploadProgress(0);
+            setStatusLabel('');
+          }}
+          maxFiles={3}
+          disabled={loading}
+          uploadProgress={uploadProgress}
+          statusLabel={statusLabel}
+          helperText="Attach up to 3 screenshots of SMS, WhatsApp, Telegram, or DM conversations for OCR + visual checks."
+        />
+
         {error && (
-          <div className="flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-xs text-rose-200">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+          <div
+            role="alert"
+            className="flex items-start gap-2.5 rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 p-3.5 text-xs text-[#FCA5A5]"
+          >
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#EF4444]" />
             <span>{error}</span>
           </div>
         )}
@@ -176,7 +223,11 @@ export default function MessageDetector() {
         <div className="flex flex-wrap items-center gap-3">
           <button type="submit" disabled={loading} className="pb-btn-primary">
             <Sparkles className="h-4 w-4" />
-            {loading ? 'Analyzing…' : 'Analyze Message'}
+            {loading
+              ? 'Analyzing…'
+              : screenshots.length > 0
+                ? 'Analyze Message & Screenshots'
+                : 'Analyze Message'}
           </button>
           <button type="button" onClick={handleReset} disabled={loading} className="pb-btn-secondary">
             <RotateCcw className="h-4 w-4" />
@@ -187,13 +238,26 @@ export default function MessageDetector() {
 
       {loading && (
         <LoadingScanner
-          title="Scanning message for scam tactics…"
-          subtitle="Looking for urgency cues, fake rewards, OTP traps, and impersonation."
+          title={
+            screenshots.length > 0
+              ? 'Running OCR & multimodal threat analysis…'
+              : 'Scanning message for scam tactics…'
+          }
+          subtitle={
+            screenshots.length > 0
+              ? 'Extracting visible text, inspecting visual branding cues, and cross-checking evidence.'
+              : 'Analyzing urgency cues, fake rewards, OTP traps, and impersonation signals.'
+          }
         />
       )}
 
       {response && (
-        <AnalysisResultCard result={response.result} saved={response.saved} mode="analysis" />
+        <AnalysisResultCard
+          result={response.result}
+          screenshotMeta={response.screenshot_meta}
+          saved={response.saved}
+          mode="analysis"
+        />
       )}
     </div>
   );

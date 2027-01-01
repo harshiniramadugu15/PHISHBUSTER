@@ -3,35 +3,38 @@ import { Link } from 'react-router-dom';
 
 export default function Footer() {
   return (
-    <footer className="mt-16 border-t border-slate-800/80 bg-[#050810]/90">
+    <footer className="mt-16 border-t border-[#D9DEE5]/10 bg-[#111315]/90 backdrop-blur-lg">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div className="space-y-2">
-            <div className="flex items-center gap-2 text-sm font-semibold text-white">
-              <ShieldCheck className="h-4 w-4 text-cyan-400" />
-              PhishBuster
+            <div className="flex flex-wrap items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-[#F59E0B]" />
+              <span className="font-cyber text-sm font-bold tracking-wider text-[#FFFFFF]">
+                PHISH<span className="text-[#F59E0B]">BUSTER</span>
+              </span>
+              <span className="text-xs text-[#FFC857]">· Detect. Analyze. Protect.</span>
             </div>
-            <p className="max-w-lg text-xs leading-relaxed text-slate-400">
-              AI-assisted scam awareness tool. Results are advisory only and never replace official
-              verification from your bank, employer, or service provider. Links are inspected
-              statically — we never visit or open suspicious URLs.
+            <p className="max-w-lg text-xs leading-relaxed text-[#A1A1AA]">
+              AI-assisted cybersecurity awareness platform. Assessments are advisory only and never
+              replace official verification from your bank, employer, or service provider. Links
+              are inspected statically — never opened or executed.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400">
-            <Link to="/detect/message" className="hover:text-cyan-300">
-              Message Detector
+          <div className="flex flex-wrap items-center gap-4 text-xs text-[#A1A1AA]">
+            <Link to="/detect/message" className="transition hover:text-[#FFC857]">
+              Messages
             </Link>
-            <Link to="/detect/email" className="hover:text-cyan-300">
-              Email Detector
+            <Link to="/detect/email" className="transition hover:text-[#FFC857]">
+              Emails
             </Link>
-            <Link to="/detect/url" className="hover:text-cyan-300">
-              Link Analyzer
+            <Link to="/detect/url" className="transition hover:text-[#FFC857]">
+              Links
             </Link>
-            <Link to="/advisor" className="hover:text-cyan-300">
-              Safety Advisor
+            <Link to="/advisor" className="transition hover:text-[#FFC857]">
+              Adviser
             </Link>
-            <span className="inline-flex items-center gap-1 rounded-full border border-slate-800 bg-slate-900 px-2.5 py-1 text-[11px] text-emerald-300">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#22C55E]/35 bg-[#22C55E]/10 px-3 py-1 text-[11px] font-medium text-[#22C55E]">
               <Lock className="h-3 w-3" />
               Static-Only URL Safety
             </span>

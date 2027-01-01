@@ -53,16 +53,98 @@ async function apiRequest(path, { method = 'GET', body, requireAuth = false } = 
   return data;
 }
 
+/**
+ * Sends text fields + optional screenshot files as multipart/form-data
+ * using XMLHttpRequest so we can report real upload progress.
+ */
+async function apiMultipartRequest(path, fields, screenshots = [], onProgress) {
+  const token = await getAccessToken();
+  const formData = new FormData();
+
+  Object.entries(fields || {}).forEach(([key, value]) => {
+    if (value === undefined || value === null) return;
+    if (Array.isArray(value)) {
+      formData.append(key, JSON.stringify(value));
+    } else {
+      formData.append(key, String(value));
+    }
+  });
+
+  screenshots.forEach((file) => {
+    formData.append('screenshots', file);
+  });
+
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', `${API_BASE_URL}${path}`);
+
+    if (token) {
+      xhr.setRequestHeader('Authorization', `Bearer ${token}`);
+    }
+
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable && typeof onProgress === 'function') {
+        const percent = Math.round((event.loaded / event.total) * 65);
+        onProgress(percent, 'Uploading screenshot(s)…');
+      }
+    };
+
+    xhr.upload.onload = () => {
+      if (typeof onProgress === 'function') {
+        onProgress(78, 'Running OCR & multimodal threat analysis…');
+      }
+    };
+
+    xhr.onerror = () => {
+      reject(
+        new Error(
+          `Could not reach the PhishBuster server (${API_BASE_URL}). Make sure the backend is running.`
+        )
+      );
+    };
+
+    xhr.onload = () => {
+      let data = {};
+      try {
+        data = JSON.parse(xhr.responseText || '{}');
+      } catch {
+        data = {};
+      }
+
+      if (xhr.status >= 200 && xhr.status < 300) {
+        if (typeof onProgress === 'function') {
+          onProgress(100, 'Analysis complete');
+        }
+        resolve(data);
+      } else {
+        const error = new Error(data?.error || `Request failed with status ${xhr.status}.`);
+        error.status = xhr.status;
+        error.code = data?.code;
+        reject(error);
+      }
+    };
+
+    xhr.send(formData);
+  });
+}
+
+function submitWithOptionalScreenshots(path, payload, screenshots = [], onProgress) {
+  if (Array.isArray(screenshots) && screenshots.length > 0) {
+    return apiMultipartRequest(path, payload, screenshots, onProgress);
+  }
+  return apiRequest(path, { method: 'POST', body: payload });
+}
+
 export const api = {
   health: () => apiRequest('/api/health'),
-  analyzeMessage: (payload) =>
-    apiRequest('/api/analyze/message', { method: 'POST', body: payload }),
-  analyzeEmail: (payload) =>
-    apiRequest('/api/analyze/email', { method: 'POST', body: payload }),
-  analyzeUrl: (payload) =>
-    apiRequest('/api/analyze/url', { method: 'POST', body: payload }),
-  getSafetyAdvice: (payload) =>
-    apiRequest('/api/advisor/recommend', { method: 'POST', body: payload }),
+  analyzeMessage: (payload, screenshots, onProgress) =>
+    submitWithOptionalScreenshots('/api/analyze/message', payload, screenshots, onProgress),
+  analyzeEmail: (payload, screenshots, onProgress) =>
+    submitWithOptionalScreenshots('/api/analyze/email', payload, screenshots, onProgress),
+  analyzeUrl: (payload, screenshots, onProgress) =>
+    submitWithOptionalScreenshots('/api/analyze/url', payload, screenshots, onProgress),
+  getSafetyAdvice: (payload, screenshots, onProgress) =>
+    submitWithOptionalScreenshots('/api/advisor/recommend', payload, screenshots, onProgress),
   getHistory: (params = {}) => {
     const query = new URLSearchParams();
     if (params.module) query.set('module', params.module);

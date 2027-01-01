@@ -60,59 +60,69 @@ export default function HistoryPage() {
     <div className="mx-auto max-w-5xl space-y-6 px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <h1 className="flex items-center gap-2.5 text-3xl font-bold tracking-tight text-white">
-            <History className="h-7 w-7 text-cyan-400" />
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#F59E0B]">
+            // Titanium Ledger
+          </p>
+          <h1 className="metallic-text mt-1 flex items-center gap-2.5 font-cyber text-2xl font-bold tracking-wide sm:text-3xl">
+            <History className="h-7 w-7 text-[#F59E0B]" />
             Scan History
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-[#A1A1AA]">
             Private to your account via Supabase Row Level Security.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Filter className="h-4 w-4 text-slate-500" />
+          <Filter className="h-4 w-4 text-[#A1A1AA]" />
           <select
+            aria-label="Filter by module"
             value={moduleFilter}
             onChange={(e) => setModuleFilter(e.target.value)}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-200 outline-none focus:border-cyan-400"
+            className="rounded-xl border border-[#D9DEE5]/15 bg-[#1B1F23] px-3 py-2 text-xs text-[#FFFFFF] outline-none focus:border-[#F59E0B]"
           >
             <option value="">All modules</option>
             <option value="message">Messages</option>
             <option value="email">Emails</option>
             <option value="url">Links</option>
-            <option value="advisor">Advisor</option>
+            <option value="advisor">Adviser</option>
           </select>
 
           <select
+            aria-label="Filter by risk level"
             value={riskFilter}
             onChange={(e) => setRiskFilter(e.target.value)}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-200 outline-none focus:border-cyan-400"
+            className="rounded-xl border border-[#D9DEE5]/15 bg-[#1B1F23] px-3 py-2 text-xs text-[#FFFFFF] outline-none focus:border-[#F59E0B]"
           >
             <option value="">All risk levels</option>
             <option value="HIGH">High Risk</option>
-            <option value="MEDIUM">Medium Risk</option>
-            <option value="LOW">Low Risk</option>
-            <option value="INCONCLUSIVE">Inconclusive</option>
+            <option value="MEDIUM">Suspicious</option>
+            <option value="LOW">Safe</option>
+            <option value="INCONCLUSIVE">Info / Unclear</option>
           </select>
         </div>
       </div>
 
       {error && (
-        <div className="flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-xs text-rose-200">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+        <div
+          role="alert"
+          className="flex items-start gap-2.5 rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 p-3.5 text-xs text-[#FCA5A5]"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#EF4444]" />
           <span>{error}</span>
         </div>
       )}
 
       {loading ? (
         <div className="pb-card flex items-center justify-center py-16">
-          <Loader2 className="h-6 w-6 animate-spin text-cyan-400" />
+          <Loader2 className="h-6 w-6 animate-spin text-[#FFC857]" />
         </div>
       ) : items.length === 0 ? (
         <div className="pb-card p-10 text-center">
-          <p className="text-sm font-medium text-slate-200">No scans match your view yet.</p>
-          <p className="mt-1 text-xs text-slate-400">
-            Run a message, email, link, or safety advisor check to build your history.
+          <p className="font-display text-sm font-semibold text-[#FFFFFF]">
+            No scans match your view yet.
+          </p>
+          <p className="mt-1 text-xs text-[#A1A1AA]">
+            Run a message, email, link, or adviser check to build your private scan history.
           </p>
         </div>
       ) : (
@@ -128,25 +138,25 @@ export default function HistoryPage() {
                     className="min-w-0 flex-1 text-left"
                   >
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded bg-slate-800 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-cyan-300">
+                      <span className="rounded-md border border-[#F59E0B]/30 bg-[#F59E0B]/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#FFC857]">
                         {item.module}
                       </span>
                       <RiskBadge level={item.risk_level} size="sm" />
-                      <span className="text-[11px] text-slate-500">
+                      <span className="text-[11px] text-[#A1A1AA]">
                         {new Date(item.created_at).toLocaleString()}
                       </span>
                     </div>
-                    <p className="mt-2 truncate font-mono text-xs text-slate-200">
+                    <p className="mt-2 truncate font-mono text-xs text-[#FFFFFF]">
                       {item.input_preview}
                     </p>
-                    <p className="mt-1 line-clamp-2 text-xs text-slate-400">{item.summary}</p>
+                    <p className="mt-1 line-clamp-2 text-xs text-[#A1A1AA]">{item.summary}</p>
                   </button>
 
                   <div className="flex shrink-0 items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setExpandedId(isExpanded ? null : item.id)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-800"
+                      className="inline-flex items-center gap-1 rounded-xl border border-[#D9DEE5]/20 bg-[#1B1F23] px-3 py-1.5 text-xs text-[#D9DEE5] transition hover:border-[#F59E0B]/55 hover:text-[#FFC857]"
                     >
                       {isExpanded ? (
                         <>
@@ -163,7 +173,7 @@ export default function HistoryPage() {
                       onClick={() => handleDelete(item.id)}
                       disabled={deletingId === item.id}
                       aria-label="Delete scan record"
-                      className="inline-flex items-center justify-center rounded-lg border border-rose-500/30 bg-rose-500/10 p-1.5 text-rose-300 transition hover:bg-rose-500/20 disabled:opacity-50"
+                      className="inline-flex items-center justify-center rounded-xl border border-[#EF4444]/35 bg-[#EF4444]/10 p-1.5 text-[#FCA5A5] transition hover:bg-[#EF4444]/20 disabled:opacity-50"
                     >
                       {deletingId === item.id ? (
                         <Loader2 className="h-4 w-4 animate-spin" />
@@ -175,7 +185,7 @@ export default function HistoryPage() {
                 </div>
 
                 {isExpanded && item.result_json && (
-                  <div className="border-t border-slate-800 bg-slate-950/40 p-4">
+                  <div className="border-t border-white/10 bg-[#111315]/70 p-4">
                     <AnalysisResultCard
                       result={item.result_json}
                       heuristics={item.result_json?.heuristics}
